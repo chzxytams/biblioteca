@@ -48,3 +48,36 @@ def adicionar_livro():
     biblioteca.append(livro)
 
     print("\nLivro cadastrado com sucesso!")
+
+def consultar_livro():
+    print("\n===== CONSULTAR LIVRO =====")
+    if not biblioteca:
+        print("A biblioteca está vazia.")
+        return
+
+    termo = input("Digite o título ou autor para buscar: ").strip().lower()
+    encontrou = False
+
+    for livro in biblioteca:
+        if termo in livro["titulo"].lower() or termo in livro["autor"].lower():
+            status = "Disponível" if livro["disponivel"] else "Emprestado"
+            print(f"- {livro['titulo']} | Autor: {livro['autor']} ({livro['ano']}) [{status}]")
+            encontrou = True
+
+    if not encontrou:
+        print("Nenhum livro encontrado com esse termo.")
+
+
+def listar_livros():
+    print("\n===== ACERVO DA BIBLIOTECA =====")
+    if not biblioteca:
+        print("Nenhum livro cadastrado no momento.")
+        return
+
+    contador = 1
+    for livro in biblioteca:
+        status = "Disponível" if livro["disponivel"] else "Emprestado"
+        print(f"{contador}. {livro['titulo']} - {livro['autor']} ({livro['ano']}) [{status}]")
+        contador += 1
+
+menu_principal()
