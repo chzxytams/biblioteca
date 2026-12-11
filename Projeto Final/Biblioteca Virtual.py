@@ -1,4 +1,3 @@
-#Menu
 def menu_principal():
     while True:
         print("\n===== BIBLIOTECA VIRTUAL =====")
@@ -27,8 +26,6 @@ def menu_principal():
         else:
             print("Opção inválida! Tente novamente.")
 
-
-#Armazenará os livros
 biblioteca = []
 
 def adicionar_livro():
@@ -48,6 +45,22 @@ def adicionar_livro():
     biblioteca.append(livro)
 
     print("\nLivro cadastrado com sucesso!")
+
+def retirar_livro():
+    print("\n===== RETIRAR LIVRO =====")
+    if not biblioteca:
+        print("A biblioteca está vazia.")
+        return
+
+    titulo = input("Digite o título do livro a ser retirado: ").strip().lower()
+
+    for livro in biblioteca:
+        if titulo == livro["titulo"].lower() and livro["disponivel"]:
+            livro["disponivel"] = False
+            print(f"\nLivro '{livro['titulo']}' retirado com sucesso!")
+            return
+
+    print(f"\nLivro '{titulo}' não encontrado ou já emprestado.")
 
 def consultar_livro():
     print("\n===== CONSULTAR LIVRO =====")
@@ -79,5 +92,21 @@ def listar_livros():
         status = "Disponível" if livro["disponivel"] else "Emprestado"
         print(f"{contador}. {livro['titulo']} - {livro['autor']} ({livro['ano']}) [{status}]")
         contador += 1
+
+def devolver_livro():
+    print("\n===== DEVOLVER LIVRO =====")
+    if not biblioteca:
+        print("A biblioteca está vazia.")
+        return
+
+    titulo = input("Digite o título do livro a ser devolvido: ").strip().lower()
+
+    for livro in biblioteca:
+        if titulo == livro["titulo"].lower() and not livro["disponivel"]:
+            livro["disponivel"] = True
+            print(f"\nLivro '{livro['titulo']}' devolvido com sucesso!")
+            return
+
+    print(f"\nLivro '{titulo}' não encontrado ou já disponível.")
 
 menu_principal()
